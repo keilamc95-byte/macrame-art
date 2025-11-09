@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Macramé Artesanal — Inicio</title>
+
+  <!-- enlace al css-->
+   <link rel="stylesheet" href="styles.css"/>
+   </head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">Macramé Artesanal</h1>
+      <nav class="nav">
+        <a href="index.html>Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="admin.html">Admin</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Abrir menú">☰</button>
+
+      <button id="cartBtn" aria-label="Carrito de Compras">🛒 <span id="cartCount">0</span></button>
+    </div>
+
+  </header>
+
+  <div id="cartDropdown" class="cart-dropdown">
+  <h4>Tu Carrito</h4>
+  <div id="cartItems"></div>
+  <p>Total: $<span id="cartTotal">0</span></p>
+
+  <!-- Formulario de pedido -->
+  <form id="orderForm">
+    <input type="text" id="customerName" placeholder="Tu nombre" required>
+    <input type="email" id="email" placeholder="Tu correo" required>
+    <button type="submit" id="checkoutBtn">Finalizar Pedido</button>
+  </form>
+
+  <p class="order-feedback"></p>
+  
+</div>
+
+</div>
+
+  <main>
+    <section class="hero container">
+      <h2>Artesanía en macramé hecha a mano</h2>
+      <p>Colgantes, macetas y accesorios. Personaliza tu pedido.</p>
+      <a class="btn" href="catalogo.html">Ver catálogo</a>
+    </section>
+
+    <section class="features container">
+      <article><h3>Hecho a mano</h3><p>Productos únicos y personalizados.</p></article>
+      <article><h3>Materiales naturales</h3><p>Algodón, yute y fibras naturales.</p></article>
+      <article><h3>Envíos</h3><p>Entrega segura a todo el país.</p></article>
+    </section>
+
+    <section id="contacto" class="contact container">
+      <h2>Contacto</h2>
+      <form id="contactForm" novalidate>
+        <label>Nombre <input type="text" id="nombre" required></label>
+        <label>Email <input type="email" id="email" required></label>
+        <label>Mensaje <textarea id="mensaje" rows="0.
+        4" required></textarea></label>
+        <button type="submit" class="btn">Enviar</button>
+        <p class="form-feedback" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="anio"></span> Macramé Artesanal</p>
+    </div>
+  </footer>
+
+  <!-- enlace al js-->
+   <script src="main.js"></script>
+   <script src="admint.js"></script>
+   <script src="catalogo.js"></script>
+   </body>
+   </html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Catálogo — Macramé Artesanal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">Macramé Artesanal</h1>
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="admint.html">Admin</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Catálogo</h2>
+    <div class="product-grid" id="productGrid">
+      <!-- Los productos se cargarán aquí dinámicamente -->
+    </div>
+
+    <h3>Carrito de compras</h3>
+    <div id="cartItems">
+      <p>Tu carrito está vacío</p>
+    </div>
+
+    <h3>Realizar Pedido</h3>
+    <form id="orderForm">
+      <label>Nombre:</label>
+      <input type="text" id="customerName" required />
+      <label>Email:</label>
+      <input type="email" id="email" required />
+      <button type="submit">Enviar pedido</button>
+      <p class="order-feedback"></p>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="anio"></span> Macramé Artesanal</div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const contenedor = document.getElementById("productGrid");
+
+      try {
+        const respuesta = await fetch("http://localhost:5000/api/products");
+        const productos = await respuesta.json();
+
+        contenedor.innerHTML = "";
+
+        productos.forEach((producto) => {
+          const card = document.createElement("article");
+          card.classList.add("card");
+          card.innerHTML = `
+            <img src="${producto.images?.[0] || 'images-macrame/default.jpg'}" alt="${producto.name}">
+            <h4>${producto.name}</h4>
+            <p>$${producto.price.toLocaleString('es-CO')}</p>
+            <button onclick='addToCart(${JSON.stringify(producto)})'>Agregar al carrito</button>
+          `;
+          contenedor.appendChild(card);
+        });
+      } catch (error) {
+        contenedor.innerHTML = "<p>Error al cargar productos 😢</p>";
+        console.error("Error:", error);
+      }
+    });
+  </script>
+
+  <script src="main.js"></script>
+</body>
+</html>
+
+

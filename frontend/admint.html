@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Panel Admin — Macramé Artesanal</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <!-- CABECERA ADMIN -->
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <div class="logo-section">
+        <img src="images-macrame/IMAGEN LOGO.png" alt="Macramé Artesanal" style="height:60px; width:auto;">
+        <h1>Panel Admin</h1>
+      </div>
+      <a href="index.html" class="back-link">Volver al sitio</a>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="admin-container">
+
+    <!-- Columna izquierda -->
+    <section class="admin-card">
+      <h2>Pedidos recientes</h2>
+      <ul id="orders" class="order-list">
+        <li>Pedido #001 - Pendiente</li>
+      </ul>
+      <button id="simulate" class="btn">Simular nuevo pedido</button>
+    </section>
+
+    <!-- Columna central -->
+    <section class="admin-card">
+      <h2>Notificaciones</h2>
+      <div id="notifs" class="notifications">
+        <p>No hay notificaciones nuevas</p>
+      </div>
+    </section>
+
+    <!-- Columna derecha -->
+    <section class="admin-card">
+      <h2>Finalizar Pedido</h2>
+      <form id="checkoutForm">
+        <label>Nombre:
+          <input type="text" id="customerName" required>
+        </label>
+        <label>Email:
+          <input type="email" id="customerEmail" required>
+        </label>
+        <button type="submit" id="checkoutBtn">Enviar Pedido</button>
+      </form>
+      <p id="checkoutFeedback" class="order-feedback"></p>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="admin-footer">
+    © <span id="anio"></span> Macramé Artesanal
+  </footer>
+
+  <!-- Archivos JS -->
+  <script src="main.js"></script>
+  <script src="admint.js"></script>
+  <script src="catalogo.js"></script>
+</body>
